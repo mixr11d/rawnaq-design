@@ -93,14 +93,14 @@ textarea {
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
-  padding-inline: 16px;
+  padding-inline: 12px;
 }
 
 /* Top Utility Bar */
 .top-strip {
   background-color: var(--color-navy-dark);
   color: var(--color-ivory);
-  font-size: 12.5px;
+  font-size: 11px;
   border-bottom: 1px solid rgba(197, 164, 109, 0.25);
 }
 
@@ -108,8 +108,8 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  min-height: 34px;
+  gap: 6px;
+  min-height: 32px;
   padding-block: 4px;
   white-space: nowrap;
   overflow: hidden;
@@ -118,21 +118,33 @@ textarea {
 .top-strip-badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   color: #f3e4c8;
   font-weight: 600;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.top-strip-badge svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
 }
 
 .top-strip-phone {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   color: #ffffff;
   font-weight: 700;
   direction: ltr;
   flex-shrink: 0;
+}
+
+.top-strip-phone svg {
+  width: 14px;
+  height: 14px;
 }
 
 .top-strip-phone:hover {
@@ -155,20 +167,21 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
 }
 
 .brand-link {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
+  flex: 1 1 auto;
 }
 
 .brand-logo {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
   object-fit: cover;
   border: 1.5px solid var(--color-gold);
   flex-shrink: 0;
@@ -183,16 +196,15 @@ textarea {
 }
 
 .brand-name {
-  font-size: 16px;
+  font-size: clamp(13px, 3.8vw, 15px);
   font-weight: 800;
   color: var(--color-navy);
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .brand-sub {
-  font-size: 11.5px;
+  display: none;
+  font-size: 11px;
   font-weight: 600;
   color: var(--color-muted);
   white-space: nowrap;
@@ -203,21 +215,27 @@ textarea {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 .header-call-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 12px;
-  border-radius: 10px;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 9px;
   background-color: var(--color-navy);
   color: #ffffff;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   border: 1px solid var(--color-navy);
   white-space: nowrap;
+}
+
+.header-call-btn svg {
+  width: 15px;
+  height: 15px;
 }
 
 .header-call-btn:hover {
@@ -228,9 +246,9 @@ textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
   border: 1px solid var(--color-border);
   background-color: var(--color-ivory);
   color: var(--color-navy);
@@ -238,7 +256,7 @@ textarea {
 
 .main-nav {
   position: fixed;
-  top: calc(var(--header-h));
+  top: var(--header-h);
   inset-inline: 0;
   background-color: var(--color-white);
   border-bottom: 2px solid var(--color-gold);
@@ -1262,9 +1280,62 @@ textarea.form-control {
 }
 
 /* Responsive Breakpoints */
+@media (min-width: 540px) {
+  .top-strip {
+    font-size: 12.5px;
+  }
+
+  .brand-sub {
+    display: block;
+  }
+}
+
 @media (min-width: 768px) {
   :root {
     --header-h: 74px;
+  }
+
+  .container {
+    padding-inline: 16px;
+  }
+
+  .header-inner {
+    gap: 12px;
+  }
+
+  .brand-link {
+    gap: 10px;
+    flex: 0 1 auto;
+  }
+
+  .brand-logo {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+  }
+
+  .brand-name {
+    font-size: 16px;
+  }
+
+  .brand-sub {
+    font-size: 11.5px;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .header-call-btn {
+    padding: 7px 12px;
+    font-size: 13px;
+    gap: 6px;
+    border-radius: 10px;
+  }
+
+  .header-call-btn svg {
+    width: 18px;
+    height: 18px;
   }
 
   .menu-toggle {
